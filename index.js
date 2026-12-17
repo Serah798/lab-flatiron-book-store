@@ -44,4 +44,28 @@ const bookStore = {
 }
 
 // Write your code here!
+const bookStoreTitle = document.querySelector("#header")
+bookStoreTitle.textContent=bookStore.name
 
+const booklist = document.querySelector('#book-list')
+
+
+
+
+for(i=0;i<bookStore.books.length;i++){
+
+    const currentBook=bookStore.books[i]
+
+    let bookContainer = document.createElement('li')
+    let bookTitle=document.createElement('h3')
+    let bookAuthor=document.createElement('p')
+    let bookImage=document.createElement('img')
+
+    bookTitle.textContent=currentBook.title
+    bookAuthor.textContent=currentBook.author
+    bookImage.src=currentBook.imageUrl
+
+    bookContainer.append(bookTitle,bookAuthor,bookImage)
+
+    booklist.append(bookContainer)
+} 
